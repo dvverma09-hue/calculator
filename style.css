@@ -1,0 +1,105 @@
+/* This targets the entire browser window */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #121212; /* Dark background */
+    font-family: sans-serif;
+}
+
+/* The calculator container now fills the screen */
+.calculator {
+    width: 95vw;  /* 95% of the window width */
+    height: 90vh; /* 90% of the window height */
+    max-width: 600px; /* Optional: prevents it from getting TOO wide on desktops */
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 50px rgba(0,0,0,0.8);
+}
+
+/* The display gets larger to match */
+#display {
+    flex: 0 0 100px; /* Fixed height for display */
+    background: #222;
+    color: #00ff88;
+    text-align: right;
+    font-size: 4rem; /* Massive text for full screen */
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    overflow-x: auto;
+}
+
+/* The grid expands to fill the remaining space */
+.buttons {
+    flex: 1; /* Takes up all remaining vertical space */
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.btn {
+    font-size: 2rem;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    background: #333;
+    color: white;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn:active {
+    transform: scale(0.95); /* Slight "click" effect */
+}
+
+.btn:hover {
+    background: #444;
+}
+
+.operator {
+    color: #00ff88;
+    background: #252525;
+}
+
+.equal {
+    background: #00ff88;
+    color: black;
+    grid-row: span 2; /* Keeps the equal button tall */
+}
+
+.zero {
+    grid-column: span 2;
+}
+/* Update the grid to handle 6 rows instead of 5 */
+.buttons {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(6, 1fr); /* Changed from 5 to 6 */
+    gap: 12px;
+}
+
+/* Style for the new buttons */
+.scientific {
+    background: #2c3e50;
+    color: #3498db;
+    font-style: italic;
+    font-size: 1.5rem;
+}
+
+/* Adjust font size slightly so big numbers fit */
+#display {
+    font-size: 3.5rem; 
+    overflow-x: hidden;
+}
